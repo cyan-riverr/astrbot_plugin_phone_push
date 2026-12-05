@@ -1,0 +1,5 @@
+name: astrbot_plugin_phone_push_lite
+version: 0.2.0
+description: 手机推送 Lite：给角色一部会响的手机，低频推送 + 朋友短信往来
+repo: https://github.com/cyan-riverr/astrbot_plugin_phone_push_lite
+author: cyan-riverr

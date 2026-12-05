@@ -1,0 +1,12 @@
+__pycache__/
+*.py[cod]
+
+# 运行时数据：含推送历史与短信记录，不要提交
+phone_push_state.json
+
+# 本地备份
+*.bak
+*.bak_*
+main.py.bak*
+*.bak*
+*.pyc

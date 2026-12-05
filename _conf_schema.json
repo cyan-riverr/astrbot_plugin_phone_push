@@ -1,0 +1,184 @@
+{
+  "target_user_ids": {
+    "type": "list",
+    "items": {
+      "type": "string"
+    },
+    "default": [],
+    "description": "只对这些用户生效；留空=全部私聊生效"
+  },
+  "inject_in_groups": {
+    "type": "bool",
+    "default": false,
+    "description": "是否在群聊注入"
+  },
+  "chance": {
+    "type": "float",
+    "default": 0.12,
+    "description": "每次对话触发概率"
+  },
+  "min_interval_minutes": {
+    "type": "int",
+    "default": 180,
+    "description": "两次新推送最小间隔"
+  },
+  "daily_cap": {
+    "type": "int",
+    "default": 3,
+    "description": "每日最多生成几条新推送"
+  },
+  "provider_id": {
+    "type": "string",
+    "default": "",
+    "description": "推送生成模型",
+    "hint": "从 AstrBot 已配置的 LLM 供应商里选一个，建议用便宜快的小模型，推送文本很短。留空则只走本地模板池，不调用 API。生成在后台进行，不挡当前回复。",
+    "_special": "select_provider"
+  },
+  "character_name": {
+    "type": "string",
+    "default": "我",
+    "description": "角色名",
+    "hint": "填角色的名字，生成时会告诉模型这条消息是发给谁的。"
+  },
+  "npc_pool": {
+    "type": "text",
+    "default": "",
+    "description": "额外NPC/信息源（可留空）",
+    "hint": "人格里已写明朋友名单时不用填。人格里没写才在这里补，一行一个，格式：名字：一句介绍"
+  },
+  "interest_pool": {
+    "description": "额外兴趣提示（可留空）",
+    "type": "text",
+    "hint": "角色的兴趣关键词，逗号或换行分隔。留空则从人格里推。例：旧书,摄影,养花",
+    "default": ""
+  },
+  "push_style": {
+    "type": "text",
+    "default": "短、轻、生活化，有一点可玩性。像手机偶尔亮一下，不是剧情大纲。推送只是一个可选生活机会，角色可以忽略、吐槽、收藏、晚点处理。不要机械重复同一类活动。",
+    "description": "推送风格",
+    "hint": "建议保留默认。"
+  },
+  "forbidden_rules": {
+    "type": "text",
+    "default": "禁止重大危机、绑架、受伤、死亡、失踪、求救。禁止暧昧第三者、陌生人告白、让用户吃醋的烂梗。禁止强迫角色立刻行动。禁止替用户安排现实生活。禁止把推送写成任务清单或主线剧情。禁止连续重复同一个来源、地点、活动。",
+    "description": "禁止事项",
+    "hint": "建议保留默认。"
+  },
+  "use_dashboard_persona": {
+    "type": "bool",
+    "default": true,
+    "description": "使用AstrBot仪表盘人格",
+    "hint": "开启后，小模型会读取当前默认人格；本插件配置只需要补手机推送规则，不用重复粘贴完整人格。"
+  },
+  "persona_id": {
+    "type": "string",
+    "default": "",
+    "description": "指定人格ID",
+    "hint": "留空=使用AstrBot当前默认人格；填写后固定使用指定人格。",
+    "_special": "select_persona"
+  },
+  "sms_persona_id": {
+    "type": "string",
+    "default": "",
+    "description": "指定短信/朋友消息人格ID",
+    "hint": "留空=沿用上面的人格配置；填写后，生成朋友短信消息时优先读取此人格。",
+    "_special": "select_persona"
+  },
+  "history_limit": {
+    "type": "int",
+    "default": 20,
+    "description": "历史推送保留条数",
+    "hint": "仅存在本地状态文件，不注入模型，不占 token。/phone_push_history 可查看。"
+  },
+  "auto_inject_active_push": {
+    "type": "bool",
+    "default": false,
+    "description": "是否自动把新手机推送注入LLM system_prompt；与 life_core 桥接共用时建议关闭",
+    "hint": "单独给朋友用可开启；本机与 life_core 桥接时关闭，避免双通道重复注入。"
+  },
+  "user_label": {
+    "type": "string",
+    "default": "她",
+    "description": "提示词里怎么称呼对话的人",
+    "hint": "注入给角色的隔离说明里会用这个词指代聊天对象，默认“她”。避免出现“用户”这种系统腔。"
+  },
+  "push_land_in_user_message": {
+    "type": "bool",
+    "default": true,
+    "description": "推送挂在用户消息末尾",
+    "hint": "开启：通知作为附加块挂在用户这一轮消息后面，会写进对话历史，后续几轮角色还能回看。已带来源隔离说明，不会被当成用户原话。关闭：只写进 system_prompt，当轮可见、下一轮消失。没有用户消息的轮次（定时主动开口）自动回退到 system_prompt。"
+  },
+  "push_persist_in_history": {
+    "type": "bool",
+    "default": false,
+    "description": "推送写入对话历史",
+    "hint": "仅在上一项开启时有效。默认关闭：只发给模型本轮可见，不落库，避免旧注入块躺在历史里被当成说话格式模仿。开启则写进对话历史，后续几轮可回看。"
+  },
+  "sms_enabled": {
+    "type": "bool",
+    "default": true,
+    "description": "启用短信线程（供手机前端展示）"
+  },
+  "sms_inject_to_model": {
+    "type": "bool",
+    "default": true,
+    "description": "是否把短信注入模型并允许自动续聊",
+    "hint": "关闭时只写入前端短信池，不影响当前对话"
+  },
+  "sms_npc_reply_chance": {
+    "type": "float",
+    "default": 0.55,
+    "description": "我回复后，NPC 再回一条的概率"
+  },
+  "sms_max_rounds": {
+    "type": "int",
+    "default": 4,
+    "description": "单会话最多来回轮次（我回复计数）"
+  },
+  "npc_channel_enabled": {
+    "type": "bool",
+    "default": true,
+    "description": "启用独立NPC消息通道",
+    "hint": "开启后朋友主动找我不再占用通知栏推送名额，直接写入短信池（前端可见），概率与日上限单独计算。"
+  },
+  "npc_chance": {
+    "type": "float",
+    "default": 0.2,
+    "description": "NPC消息每次对话触发概率",
+    "hint": "与 chance 互不影响。"
+  },
+  "npc_min_interval_minutes": {
+    "type": "int",
+    "default": 100,
+    "description": "两条NPC消息最小间隔（分钟）"
+  },
+  "npc_daily_cap_min": {
+    "type": "int",
+    "default": 3,
+    "description": "每日NPC消息条数下限",
+    "hint": "每天在下限与上限之间随机取一个目标值，避免条数固定。"
+  },
+  "npc_daily_cap_max": {
+    "type": "int",
+    "default": 5,
+    "description": "每日NPC消息条数上限"
+  },
+  "npc_open_slot_enabled": {
+    "type": "bool",
+    "default": true,
+    "description": "允许现场生成名单外的新熟人",
+    "hint": "开启后，除了人格NPC名单里的人，还会按人格中「各行各业的朋友」这类描述临时长出新熟人（名字和职业当场生成）。人格里没有这类描述时自动失效。"
+  },
+  "npc_open_slot_weight": {
+    "type": "int",
+    "default": 2,
+    "description": "新熟人出现权重",
+    "hint": "相当于几个具名NPC的抽中概率。名单有5人、权重填2时，约有2/7的消息来自新面孔。填0等于关闭。"
+  },
+  "web_api_token": {
+    "description": "外部前端访问令牌",
+    "type": "string",
+    "hint": "留空则不校验（仅建议本机调试）。填写后前端请求需带 X-PhonePush-Token 头。",
+    "default": ""
+  }
+}
